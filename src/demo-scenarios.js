@@ -85,3 +85,76 @@ function sequence(collection, id, single) {
 }
 export const mapsScenario = (id, single) => sequence(maps, id, single);
 export const youtubeScenario = (id, single) => sequence(youtube, id, single);
+const calendar = {
+  month: {
+    compact: [
+      click('pick-date', 'Check Saturday’s plans', '[data-day="2026-06-20"]'),
+      click('move-month', 'Look ahead to July', '[data-step="1"]'),
+      click('today', 'Return to today'),
+    ],
+    expanded: [
+      click('view-event', 'Read the design review invite', '[data-id="review"]'),
+      click('rsvp', 'Accept the invitation', '[data-answer="Yes"]'),
+    ],
+  },
+  schedule: {
+    compact: [
+      click('move-day', 'See tomorrow’s schedule', '[data-step="1"]'),
+      click('move-day', 'Check Friday’s plans', '[data-step="1"]'),
+      click('move-day', 'Back to Thursday', '[data-step="-1"]'),
+    ],
+    expanded: [
+      click('view-event', 'Look inside the workshop', '[data-id="workshop"]'),
+      click('rsvp', 'Let the organizer know', '[data-answer="Yes"]'),
+    ],
+  },
+  event: {
+    compact: [
+      click('rsvp', 'Tentatively accept the picnic', '[data-answer="Maybe"]'),
+      click('rsvp', 'Confirm you’re going', '[data-answer="Yes"]'),
+    ],
+    expanded: [
+      click('open-day', 'See the rest of the day'),
+      click('view-event', 'Check the picnic location', '[data-id="picnic"]'),
+    ],
+  },
+  week: {
+    compact: [
+      click('move-day', 'Compare next week', '[data-step="7"]'),
+      click('today', 'Return to this week'),
+      click('pick-date', 'Choose Friday', '[data-day="2026-06-19"]'),
+    ],
+    expanded: [
+      click('new-event', 'Find an open hour on Friday', '[data-day="2026-06-19"][data-start="840"]'),
+      input('title', 'Coffee with Zoe', 'Name the event'),
+      click('save-event', 'Add coffee to Friday'),
+    ],
+  },
+  create: {
+    compact: [
+      input('title', 'Sketchbook club', 'Give the event a name'),
+      input('calendar', 'personal', 'Choose your personal calendar'),
+      click('save-event', 'Save the new plan'),
+      click('new-draft', 'Start another event'),
+    ],
+    expanded: [
+      input('title', 'Studio time', 'Set aside time to draw'),
+      input('location', 'Studio B', 'Add a location'),
+      click('save-event', 'Review the saved event'),
+    ],
+  },
+  tasks: {
+    compact: [
+      click('star-task', 'Star a picnic errand', '[data-task="fruit"]'),
+      click('task-list', 'See your priorities'),
+      click('finish-task', 'Check off the slides', '[data-task="slides"]'),
+      click('task-list', 'Return to all tasks'),
+    ],
+    expanded: [
+      input('task-name', 'Bring lemonade', 'Add one last item'),
+      click('add-task', 'Save the task'),
+      click('finish-task', 'Check off the fruit', '[data-task="fruit"]'),
+    ],
+  },
+};
+export const calendarScenario = (id, single) => sequence(calendar, id, single);

@@ -206,7 +206,7 @@ export function createGallery({ widgets, createContext, scenarios, grid, dialog,
       if (!active()) return;
       if ('value' in step && current.matches('input[type="range"]')) {
         await track.pointer.drag(current, { value: step.value, signal, onInput: track.context.input });
-      } else if ('value' in step && current.matches('input[type="search"]')) {
+      } else if ('value' in step && current.matches('input[type="search"], input[type="text"]')) {
         const value = String(step.value);
         current.value = ''; track.context.input(current);
         track.pointer.release();
@@ -305,9 +305,10 @@ export function createGallery({ widgets, createContext, scenarios, grid, dialog,
     takeOver(event);
     const context = eventContext(target);
     const data = { ...target.dataset };
+    const widgetId = target.closest('[data-widget-id]')?.dataset.widgetId;
     dispatch(context, target);
     if (!target.isConnected) {
-      const root = modal?.context === context ? content : article(context.owner || event.target.closest('[data-widget-id]')?.dataset.widgetId);
+      const root = modal?.context === context ? content : article(context.owner || widgetId);
       [...(root?.querySelectorAll('[data-action]') || [])].find(node => Object.entries(data).every(([key, value]) => node.dataset[key] === value))?.focus({ preventScroll: true });
     }
   });

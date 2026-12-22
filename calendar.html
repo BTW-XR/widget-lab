@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f9fc" />
+    <meta name="description" content="Six interactive Google Calendar-inspired widgets for browsing dates, planning events and keeping track of tasks." />
+    <title>Calendar — Widget Lab</title>
+    <link rel="icon" href="./assets/calendar/calendar.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/fonts.css" />
+    <link rel="stylesheet" href="./src/gallery.css" />
+    <link rel="stylesheet" href="./src/collections.css" />
+    <link rel="stylesheet" href="./src/calendar/styles.css" />
+    <link rel="stylesheet" href="./src/demo.css" />
+  </head>
+  <body class="calendar-page">
+    <header class="site-header">
+      <a class="brand" href="./calendar.html" aria-label="Google Calendar Widget Lab home">
+        <img src="./assets/calendar/calendar.svg" width="32" height="32" alt="" />
+        <span class="brand-name">Calendar</span><span class="brand-divider"></span><span class="brand-lab">Widget lab</span>
+      </a>
+      <div class="header-right">
+        <nav class="collection-switch" aria-label="Widget collection">
+          <a href="./index.html">Maps</a><a href="./youtube.html">YouTube</a><a href="./calendar.html" aria-current="page">Calendar</a>
+        </nav>
+        <button class="icon-button" data-action="reset" aria-label="Reset Calendar demo" title="Reset Calendar demo"><span data-icon="reset"></span></button>
+      </div>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">SMALL WIDGETS. BIG PLANS.</p>
+          <h1 id="page-title">A little room in your day<span>.</span></h1>
+          <p class="intro-description">See the week ahead. Make plans with friends. Check a few things off.</p>
+        </div>
+        <div class="demo-clock"><span data-icon="sun"></span><div>Wednesday, June 17<small>10:45 AM · Demo time</small></div></div>
+      </section>
+      <nav class="gallery-toolbar" aria-label="Widget categories">
+        <div class="filters">
+          <button class="filter active" data-filter="all" aria-pressed="true">All widgets <span>6</span></button>
+          <button class="filter" data-filter="views" aria-pressed="false">Calendar views</button>
+          <button class="filter" data-filter="events" aria-pressed="false">Events</button>
+          <button class="filter" data-filter="tasks" aria-pressed="false">Tasks</button>
+        </div>
+        <span class="interaction-hint">See them in action</span>
+      </nav>
+      <section id="widget-grid" class="widget-grid" aria-label="Google Calendar widget collection"></section>
+      <footer class="page-footer">
+        <span><span class="footer-dot"></span> Six widgets. One calendar.</span>
+        <span>Independent UI study <span class="footer-separator">/</span> Sample events &amp; tasks · Saved on this device</span>
+      </footer>
+    </main>
+    <dialog id="widget-dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./src/calendar/app.js"></script>
+  </body>
+</html>

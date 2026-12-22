@@ -1,6 +1,27 @@
 # Web Widget Lab
 
-Two connected collections: **Maps** and **YouTube**. Use the switch in the header to move between them. The Maps gallery remains at `/index.html`; the YouTube gallery is at `/youtube.html`.
+Use the header switch to move between [Maps](index.html), [YouTube](youtube.html) and [Calendar](calendar.html).
+
+## Calendar collection
+
+Open [Calendar](calendar.html) and press **Demo all** to watch all six cards, or use the play button beside **Week view** to see a free hour turn into a new event. The sample clock is fixed at Wednesday, June 17, 2026 at 10:45 AM. **Today** returns to this date in every time zone.
+
+| Widget | Compact state | Expanded state |
+| --- | --- | --- |
+| Month view | Browse months, select a date and see event dots | Browse event titles and open a day or event |
+| Daily schedule | Step through days and check times and locations | Select an event to see its details beside the agenda |
+| Event details | Review an invitation and RSVP | See guests, notes and reminder settings or edit the event |
+| Week view | See busy hours and select a date | Open an event or select an empty hour to start a new one |
+| Quick create | Set a title, date, time and calendar | Add a location and notes, check conflicts, edit or delete an event |
+| Tasks | Add, star, filter and complete tasks | Edit titles and due dates or remove tasks |
+
+Try creating an event on Friday at 2 PM in the expanded week. Save it to update the other cards. Events, responses and tasks are stored in this browser when local storage is available. **Reset Calendar demo** restores the sample events and tasks. Automated demos use separate, temporary copies.
+
+Calendar is an independent Google Calendar UI study with fictional events, guests and local SVG illustrations. It works without a Google account. Responses and reminders only change the local display. There is no calendar sync, email delivery or notification service.
+
+![Calendar gallery](docs/calendar-gallery.jpg)
+
+[Expanded week preview](docs/calendar-week.jpg)
 
 ## YouTube collection
 
@@ -39,7 +60,7 @@ Six connected, Google Maps-inspired widgets for exploring focused web experience
 
 The gallery is responsive and rearranges fixed **360 × 336 px cards** into three, two, or one column. Cards never scale with the browser width: their text, controls, and internal layouts retain the same dimensions. On screens narrower than a card, only the gallery scrolls horizontally.
 
-Expanded Maps and YouTube content remains **998 × 616 px** and **1038 × 616 px** respectively. The modal shell fits the viewport, keeps its close control visible, and allows scrolling across the fixed content when needed. Shorts fills its compact frame with video and overlays controls along the right edge.
+Maps and Calendar expand to **998 × 616 px**. YouTube expands to **1038 × 616 px**. The modal shell fits the viewport, keeps its close control visible, and allows scrolling across the fixed content when needed. Shorts fills its compact frame with video and overlays controls along the right edge.
 
 Maps uses locally bundled Google Sans, teal actions, outlined secondary buttons, and restrained map surfaces. YouTube uses locally bundled Roboto, neutral surfaces, and black action pills. Small play logos, the red Watch later playback button, and subtle subscription accents reinforce its identity without tinting whole cards. Body and control text is generally 14–16 px; metadata is 12–13 px. Both font families are licensed under the SIL Open Font License; licenses are in `assets/fonts/`.
 
@@ -56,7 +77,7 @@ Each demo has its own in-memory state. Demo saves, likes, subscriptions, navigat
 Requires Node.js 18 or newer. No dependencies or API keys are needed.
 
 ```sh
-cd /Users/chenyang/Desktop/BTW/gen-widgets
+cd widget-lab
 npm run dev
 ```
 
@@ -71,11 +92,11 @@ npm run build   # Copy the static application to dist/
 
 The project is hosted in [BTW-XR/widget-lab](https://github.com/BTW-XR/widget-lab). In the repository's **Settings → Pages**, the publishing source is **GitHub Actions**.
 
-Every push to `main` runs the JavaScript checks, builds the site, and publishes only `dist/`. The workflow can also be started manually from **Actions → Deploy Widget Lab to GitHub Pages**. The published URL is shown in Settings → Pages and in the workflow's `github-pages` deployment. Maps opens at the site root; YouTube is at `youtube.html`. All asset paths are relative, so both pages work under the repository's project URL.
+Every push to `main` runs the JavaScript checks, builds the site, and publishes only `dist/`. The workflow can also be started manually from **Actions → Deploy Widget Lab to GitHub Pages**. The published URL is shown in Settings → Pages and in the workflow's `github-pages` deployment. Maps opens at the site root, YouTube at `youtube.html` and Calendar at `calendar.html`. Relative paths keep all three pages under the repository’s project URL.
 
 No deployment secrets or package installation are needed. Repository documentation and Sites configuration are excluded from the published site.
 
-## The six widgets
+## The six Maps widgets
 
 | Widget | Compact state | Expanded state |
 | --- | --- | --- |
@@ -92,10 +113,12 @@ The navigation mute control demonstrates UI state only; the demo does not play a
 
 ## Source structure
 
+- `src/calendar/` contains the Calendar data, date calculations, state, views, icons and styles.
+- `assets/calendar/` contains the calendar mark, bay and studio illustrations.
 - `src/app.js`: Maps gallery initialization.
 - `src/maps-context.js` and `src/maps-views.js`: Maps interaction state and rendering.
 - `src/demo.js`: gallery, dialogs, isolated demo contexts, playback controls, and cancellable scheduling.
-- `src/demo-scenarios.js`: compact and expanded action sequences for all twelve widgets.
+- `src/demo-scenarios.js`: compact and expanded action sequences for all eighteen widgets.
 - `src/demo-pointer.js`: persistent per-widget pointer movement and click feedback.
 - `src/demo.css`: compact demo controls and pointer styling.
 - `src/data.js`: mock places and travel modes.
@@ -120,5 +143,5 @@ All application assets are local. The MollyTea image is reused from the user's s
 ## Suggested commit message
 
 ```text
-Configure automatic GitHub Pages deployment
+Add six connected Google Calendar widgets and interactive demos
 ```

@@ -47,7 +47,7 @@ h1 > span { color: var(--accent); }
 .filter > span { font-size: 11px; line-height: 18px; min-width: 18px; text-align: center; border-radius: 5px; background: #ffffff80; }
 .interaction-hint { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 36px; color: #868b90; }
 .interaction-hint .icon { width: 14px; height: 14px; }
-.widget-grid { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, var(--widget-width)); gap: 24px; align-items: start; justify-content: center; overflow-x: auto; padding-bottom: 4px; }
+.widget-grid { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, var(--widget-width)); gap: 24px; align-items: start; justify-content: safe center; overflow-x: auto; padding-bottom: 4px; }
 .widget-item { width: var(--widget-width); animation: enter .2s ease; }
 .widget-label { display: flex; align-items: center; justify-content: space-between; height: 32px; margin-bottom: 8px; padding: 0 4px; }
 .widget-label > div { display: flex; align-items: center; gap: 11px; }
@@ -81,6 +81,10 @@ dialog[open] { animation: dialog-enter .18s ease; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 #dialog-content, #yt-dialog-content { height: 100%; }
+/* Keep the third column when a desktop scrollbar slightly reduces the viewport. */
+@media (min-width: 1160px) {
+  .site-header, main { width: calc(100% - 32px); }
+}
 @media (max-width: 900px) {
   .intro { align-items: flex-start; flex-direction: column; gap: 16px; }
   .interaction-hint { display: none; }
